@@ -1,13 +1,13 @@
 {
-  "name": "回忆纪念册",
+  "name": "时光有迹 · 回忆纪念册",
   "short_name": "纪念册",
   "description": "把聊天记录和照片，变成一份可以收藏的回忆",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#faf4ec",
-  "theme_color": "#b5764f",
+  "background_color": "#f3eee5",
+  "theme_color": "#f3eee5",
   "lang": "zh-CN",
   "icons": [
     { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
