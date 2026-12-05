@@ -626,11 +626,14 @@ function buildResult(msgs, photos, extra) {
   const photoCount = photos.length;
   const msgCount = msgs.filter(m => m.text).length;
 
-  // 标题：关键词要经得起看，寒暄词一律不上标题
-  const TITLE_STOP = /^(晚安|早安|早点|早睡|快乐|生日|哈哈|好的|好的吧|在吗|在不在|到了|到家|真的|可以|没事|谢谢|加油|收到|好的呀|拜拜|再见|好的|哈|嗯|哦|啊|呀|吧|呢|吗)$/;
+  // 标题：先保证「读得通、说得清」，再追求文艺；数字型标题优先
+  const TITLE_STOP = /^(晚安|早安|早点|早睡|快乐|生日|哈哈|好的|好的吧|在吗|在不在|到了|到家|真的|可以|没事|谢谢|加油|收到|好的呀|拜拜|再见|好的|哈|嗯|哦|啊|呀|吧|呢|吗|一年|照片|视频|图片|今天|明天|昨天|现在|时间|东西)$/;
   const goodKw = keywords.filter(k => k.length >= 2 && k.length <= 6 && !TITLE_STOP.test(k));
+  const span = Number(daySpan) || 0;
   let title;
-  if (goodKw.length >= 2) title = '「' + goodKw[0] + '」和「' + goodKw[1] + '」之间';
+  if (photoCount >= 2 && span >= 300) title = span + ' 天，' + photoCount + ' 张照片里的我们';
+  else if (span >= 300 && msgCount >= 10) title = span + ' 天，' + msgCount + ' 句话';
+  else if (goodKw.length >= 2) title = '「' + goodKw[0] + '」和「' + goodKw[1] + '」之间';
   else if (photoCount >= 2) title = daySpan + ' 天，' + photoCount + ' 张照片里的我们';
   else if (goodKw.length === 1) title = '关于「' + goodKw[0] + '」的那些日子';
   else if (!msgCount && photoCount) title = '只剩照片的那些日子';
@@ -1024,12 +1027,14 @@ $('btn-demo').addEventListener('click', () => {
     ];
     const dates = ['2023-03-12', '2023-10-01', '2023-05-20', '2023-12-31', '2023-08-09', '2024-02-14'];
     seeds.forEach((s, i) => {
-      S.photos.push({ id: 'demo' + i, dataUrl: demoPhoto(s[0], s[1], s[2]), date: dates[i], name: s[2] + '.jpg' });
+      S.photos.push({ id: 'demo' + i, dataUrl: (window.__DEMO_PHOTOS && window.__DEMO_PHOTOS[i]) || demoPhoto(s[0], s[1], s[2]), date: dates[i], name: s[2] + '.jpg' });
     });
     renderThumbs();
   }
-  toast('示例已填好，点「生成我的回忆」看看效果');
   switchView('input');
+  toast('已载入一组示例，正在生成…');
+  // 一键体验：示例填入后直接跑完整流程，评委不用点第二次
+  setTimeout(() => { const b = $('btn-gen'); if (b) b.click(); }, 420);
 });
 
 /* ==========================================================
@@ -1279,7 +1284,7 @@ async function buildPoster(r) {
   }
 
   // 关键词（寒暄词不上海报）
-  const P_STOP = /^(晚安|早安|早点|早睡|快乐|生日|哈哈|好的|在吗|到了|到家|真的|可以|没事|谢谢|加油|收到|好的吧|嗯|哦|啊|呀|吧|呢|吗)$/;
+  const P_STOP = /^(晚安|早安|早点|早睡|快乐|生日|哈哈|好的|在吗|到了|到家|真的|可以|没事|谢谢|加油|收到|好的吧|一年|照片|视频|图片|多聊|聊天|今天|明天|昨天|现在|时候|东西|嗯|哦|啊|呀|吧|呢|吗)$/;
   const pKw = (r.keywords || []).filter(k => !P_STOP.test(k)).slice(0, 3);
   let kwY = lastQY + 96;
   let contentBottom = lastQY;
