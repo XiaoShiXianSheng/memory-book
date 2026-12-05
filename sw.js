@@ -1,5 +1,5 @@
 /* 回忆纪念册 · Service Worker（自托管时生效，用于离线打开） */
-const CACHE = 'memorial-v3';
+const CACHE = 'memorial-v4';
 const FILES = ['./', './index.html', './font.css', './vendor/heic2any.min.js',
   './fonts/serif-400.woff2', './fonts/serif-600.woff2', './fonts/serif-700.woff2'];
 
