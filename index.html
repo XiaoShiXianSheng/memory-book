@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>回忆纪念册 · 把聊天和照片变成一份礼物</title>
-<meta name="theme-color" content="#b5764f">
+<meta name="theme-color" content="#f3eee5">
 <link rel="manifest" href="./manifest.json">
 <link rel="prefetch" href="./sw.js" crossorigin="anonymous">
 <meta name="description" content="把聊天记录和照片，变成一份可以收藏、可以打印、可以发给 TA 的回忆纪念册。">
@@ -102,15 +102,15 @@ hr.sep{border:none;border-top:1px dashed var(--line);margin:18px 0}
   display:inline-block;font-size:12px;letter-spacing:2px;color:var(--accent);
   border:1px solid var(--line);padding:5px 14px;border-radius:999px;margin-bottom:20px
 }
-.hero h1{
+.hero-copy h1{
   font-size:34px;line-height:1.32;font-weight:700;margin:0 0 14px;letter-spacing:.5px
 }
-.hero h1 em{font-style:normal;color:var(--accent);position:relative}
-.hero h1 em::after{
+.hero-copy h1 em{font-style:normal;color:var(--accent);position:relative}
+.hero-copy h1 em::after{
   content:"";position:absolute;left:2px;right:2px;bottom:4px;height:1px;
   background:linear-gradient(90deg,var(--accent2),transparent);z-index:-1
 }
-.hero p{font-size:14.5px;color:var(--ink2);margin:0 auto 26px;max-width:340px;line-height:1.85}
+.hero-copy p{font-size:14.5px;color:var(--ink2);margin:0 auto 26px;max-width:340px;line-height:1.85}
 .privacy{
   display:flex;gap:11px;align-items:flex-start;
   background:var(--accent-soft);border-radius:14px;padding:13px 14px;margin-bottom:22px;text-align:left
@@ -329,7 +329,7 @@ textarea::placeholder{color:var(--ink2);opacity:.6}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media (max-width:400px){
-  .hero h1{font-size:29px}
+  .hero-copy h1{font-size:29px}
   .result-head h2{font-size:25px}
 }
 
@@ -391,8 +391,8 @@ body[data-theme="night"]::after{mix-blend-mode:screen;opacity:.2}
 .app{position:relative;z-index:1}
 
 /* 字阶：标题更大、行距更松、字距更紧 */
-.hero h1{font-size:38px;line-height:1.26;letter-spacing:-.01em;font-weight:700}
-.hero p{font-size:14px;line-height:2;letter-spacing:.01em}
+.hero-copy h1{font-size:38px;line-height:1.26;letter-spacing:-.01em;font-weight:700}
+.hero-copy p{font-size:14px;line-height:2;letter-spacing:.01em}
 .result-head h2{font-size:31px;line-height:1.4;letter-spacing:-.01em}
 .result-head .tag{letter-spacing:3px;font-size:10.5px;border:none;padding:0;color:var(--accent2);font-weight:600}
 .meta-cell b{font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
@@ -496,7 +496,7 @@ hr.sep{border-top:1px solid var(--hair)}
 .ph,.thumb,.flow-grid,.insight-grid{border-radius:var(--r-s)}
 .chip,.hero-kicker,.tag,.heat-legend i{border-radius:var(--r-full)}
 /* 字号层级：12 / 14 / 16 / 20 / 24 / 32 / 40 */
-.hero h1{font-size:clamp(27px,8.6vw,40px);line-height:1.26;text-wrap:balance}
+.hero-copy h1{font-size:clamp(27px,8.6vw,40px);line-height:1.26;text-wrap:balance}
 .result-head h2{font-size:32px;line-height:1.35}
 .prose p{font-size:16px;line-height:1.95}
 .hint,.label{font-size:12px}
@@ -578,10 +578,10 @@ header.top{padding:20px 0 18px;background:linear-gradient(var(--paper) 72%,rgba(
 .hero-copy{max-width:490px;text-align:left;padding:0 0 16px}
 .hero-kicker{display:inline-flex;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 12px;margin:0 0 27px;color:var(--accent);font-size:11px;letter-spacing:1.8px}
 .kicker-mark{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 4px rgba(184,154,107,.15)}
-.hero h1{font-size:clamp(44px,5.3vw,68px);line-height:1.23;letter-spacing:-1.8px;font-weight:600;margin:0 0 22px;color:var(--ink)}
-.hero h1 em{color:var(--accent);font-style:normal}
-.hero h1 em::after{display:none}
-.hero p{font-size:16px;line-height:2;color:var(--ink-soft);max-width:380px;margin:0 0 28px}
+.hero-copy h1{font-size:clamp(44px,5.3vw,68px);line-height:1.23;letter-spacing:-1.8px;font-weight:600;margin:0 0 22px;color:var(--ink)}
+.hero-copy h1 em{color:var(--accent);font-style:normal}
+.hero-copy h1 em::after{display:none}
+.hero-copy p{font-size:16px;line-height:2;color:var(--ink-soft);max-width:380px;margin:0 0 28px}
 .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .hero-actions .btn{width:auto;min-width:205px;padding:15px 22px;border-radius:var(--radius-control);font-size:14px;letter-spacing:.2px}
 .btn{background:var(--ink);color:#f8f3ea;box-shadow:0 8px 18px rgba(37,39,32,.13);border-radius:var(--radius-control);font-size:14px;letter-spacing:.1px;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s,box-shadow .28s}
@@ -626,6 +626,12 @@ header.top{padding:20px 0 18px;background:linear-gradient(var(--paper) 72%,rgba(
 .home-foot-item{display:flex;align-items:center;gap:11px;color:var(--ink-soft);font-size:12px}
 .home-foot-item b{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:500;color:var(--accent)}
 .home-foot-rule{width:1px;height:22px;background:var(--line)}
+
+body[data-theme="mint"]{--paper:#eef4ef;--surface:#fbfdfb;--paper-deep:#e2ebe4;--ink:#23382f;--ink-soft:#5c7468;--ink-faint:#83948b;--line:#d2ded5;--accent:#477760;--accent-deep:#315c48;--olive:#5d7a67;--gold:#a9a879}
+body[data-theme="night"]{--paper:#171a1c;--surface:#222629;--paper-deep:#262d2b;--ink:#eee9df;--ink-soft:#b4b0a6;--ink-faint:#8f918b;--line:#3b413e;--accent:#d0a078;--accent-deep:#a97852;--olive:#91a08b;--gold:#c8ad7b}
+body[data-theme="night"] .book-cover{background:#d9cbb6}
+body[data-theme="night"] .home-foot{border-color:var(--line)}
+
 /* Other views: preserve the working flow, elevate its typography and surfaces. */
 #v-input,#v-loading,#v-result{max-width:790px;margin:0 auto}
 .step-title{gap:14px;margin:22px 0 22px}.step-title .idx{font-size:34px;color:var(--accent)}.step-title span{font-size:20px}
@@ -644,8 +650,8 @@ textarea:focus{border-color:#9a6548;box-shadow:0 0 0 3px rgba(154,101,72,.1)}
  header.top{padding:14px 0 12px}
  .hero-layout{grid-template-columns:1fr;gap:6px;padding:43px 0 22px;min-height:0}
  .hero-copy{max-width:none;padding:0}
- .hero h1{font-size:clamp(42px,10vw,56px);letter-spacing:-1.2px}
- .hero p{font-size:14px;line-height:1.9;margin-bottom:22px}
+ .hero-copy h1{font-size:clamp(42px,10vw,56px);letter-spacing:-1.2px}
+ .hero-copy p{font-size:14px;line-height:1.9;margin-bottom:22px}
  .hero-assurance{margin-top:23px}
  .book-stage{min-height:430px;margin-top:2px}
  .memory-book{width:255px;height:350px}
