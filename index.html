@@ -848,11 +848,18 @@ function ensureHeicLib() {
   if (window.heic2any) return Promise.resolve();
   if (ensureHeicLib._p) return ensureHeicLib._p;
   ensureHeicLib._p = new Promise((res, rej) => {
-    const s = document.createElement('script');
-    s.src = 'https://fastly.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
-    s.onload = () => res();
-    s.onerror = () => { ensureHeicLib._p = null; rej(new Error('heic lib load failed')); };
-    document.head.appendChild(s);
+    // 本地随包分发，零外链；若被部署到子目录也能按相对路径找到
+    const srcs = ['vendor/heic2any.min.js', './vendor/heic2any.min.js'];
+    let i = 0;
+    const tryNext = () => {
+      if (i >= srcs.length) { ensureHeicLib._p = null; return rej(new Error('heic lib load failed')); }
+      const s = document.createElement('script');
+      s.src = srcs[i++];
+      s.onload = () => (window.heic2any ? res() : tryNext());
+      s.onerror = tryNext;
+      document.head.appendChild(s);
+    };
+    tryNext();
   });
   return ensureHeicLib._p;
 }

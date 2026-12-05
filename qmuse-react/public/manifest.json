@@ -1,0 +1,16 @@
+{
+  "name": "回忆纪念册",
+  "short_name": "纪念册",
+  "description": "把聊天记录和照片，变成一份可以收藏的回忆",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf4ec",
+  "theme_color": "#b5764f",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

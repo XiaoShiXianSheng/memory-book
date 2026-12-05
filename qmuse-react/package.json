@@ -1,0 +1,21 @@
+{
+  "name": "memory-book",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "把聊天记录和照片装订成一本回忆册",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "heic2any": "^0.0.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

@@ -6,7 +6,8 @@
 - 支持 iPhone 实况图（同名 .HEIC + .MOV 自动配对），视频解码失败也不丢素材。
 - 可安装 PWA（manifest + Service Worker），加到主屏后全屏离线可用。
 
-线上体验：https://memorybook-dpa5s13faec6.edgeone.dev/
+线上体验（参赛用）：https://yrsbdies26it.app.qmuse.pub/
+备用地址（静态托管）：https://memorybook-dpa5s13faec6.edgeone.dev/
 
 ---
 
