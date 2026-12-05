@@ -1,6 +1,6 @@
 /* 回忆纪念册 · Service Worker（自托管时生效，用于离线打开） */
-const CACHE = 'memorial-v1';
-const FILES = ['./', './index.html', './回忆纪念册.html'];
+const CACHE = 'memorial-v2';
+const FILES = ['./', './index.html', './font.css'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).catch(() => {})).then(() => self.skipWaiting()));
