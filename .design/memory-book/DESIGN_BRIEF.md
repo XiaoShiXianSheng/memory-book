@@ -1,25 +1,32 @@
-# 时光有迹 · Responsive H5/PWA + Alipay Mini Program Design Brief
+# 时光有迹 · H5/PWA + Alipay Mini Program Design Brief
 
-## Product intent
-A private, emotionally resonant memory-book maker for couples, families and friends. Users paste chat history and select photos; the browser locally creates an editable, printable and shareable book. The same product experience must work as responsive H5 and installable PWA. Alipay Mini Program is a first distribution target, implemented as a platform-native adapter rather than a webview wrapper.
+## Product
+A private memory-book maker. Users paste chat records and select photos; the browser locally creates an editable, printable and shareable book. One responsive H5 experience also installs as a PWA. Alipay is a native platform adapter, not a webview wrapper.
 
-## Design philosophy
-**Archival editorial × literary photography × Apple-grade interaction restraint.** It should feel like a carefully art-directed independent photobook, not a SaaS dashboard or generic AI landing page. The book cover is the distinctive hero object; utility screens remain quiet and legible.
+## Art direction
+**Premium utilitarian minimalism × editorial memory archive.** The visual metaphor is a carefully catalogued private archive: quiet monochrome canvas, precise typography, a real product-page preview, restrained rust accent, flat surfaces and deliberate whitespace. Avoid generic SaaS cards, sepia nostalgia clichés, decorative emoji, tilted mockups and captions under images.
 
-## Design tokens
-Paper #F3EEE5; surface #FBF8F2; deep paper #E9E0D3; ink #252720; secondary #66675D; accent #9A6548; olive #65715C; champagne #B89A6B. Panel radius 16px; control radius 9px; spacing 4/8/12/16/24/32/48. Serif display typography; system sans for controls. Motion 240–320ms and reduced-motion respected.
+## Tokens
+- Canvas #F7F6F3; surface #FBFBFA; ink #262822; secondary #686A63; faint #8A8B85.
+- Accent #9B5E47; accent soft #F3E8E1; line #E5E4DE; olive #6E7B70.
+- Display typography: editorial Chinese serif for the main statement and book title; system-native sans for utility UI.
+- Borders: 1px #E5E4DE; panel radius 10px; control radius 6px; no heavy shadows.
+- Motion: 200–650ms, transform/opacity only, hero enters once, photo zoom max 1.025, reduced-motion respected.
 
 ## Responsive composition
-- Desktop: max width 1160px, editorial hero with copy left and book artifact right.
-- Mobile: single column, title and CTA first, book below; 375px baseline and safe-area aware.
-- Tablet: preserve hierarchy and book illustration.
-- H5 static entry and QMuse React build both receive the same homepage and design tokens.
+- Desktop: 1160px editorial grid, copy left / actual product preview right.
+- Mobile: single column, action before preview; 390px and 375px baseline.
+- Tablet: keep the asymmetric composition until the breakpoint, then stack cleanly.
+- H5 static entry and QMuse React entry share the same hero markup and visual system.
+
+## Asset provenance
+- The hero's product preview reuses the repository's own `docs/cover.jpg`; the QMuse build receives a copy at `qmuse-react/public/cover.jpg`. No remote photo, remote font, analytics or third-party request is added.
 
 ## Interaction and privacy
-Keep the local-only privacy promise visible before the primary CTA. Existing create/demo/theme/edit/export handlers and IDs remain unchanged. No third-party requests, trackers or remote fonts are added.
+Keep the local-only privacy promise visible before the primary CTA. Preserve existing create/demo/theme/edit/export IDs and handlers. All imported chat/photo processing remains local in the browser.
 
 ## Alipay adaptation
-Share platform-agnostic parsing, statistics, timeline and story data models. Build a native Alipay presentation layer with AXML/ACSS/JS and supported APIs; replace browser-only file/share/print/PWA APIs. Verify HEIC/MOV behavior on real devices; do not ship unsupported formats silently.
+Share platform-agnostic parsing, statistics, timeline and story data models. Build a native AXML/ACSS/JS presentation layer and replace browser-only file/share/print/PWA APIs with supported Alipay APIs. Verify HEIC/MOV behavior on real devices.
 
 ## Quality gates
-Run the existing 9 functional checks from docs/GPT-BRIEF.md. Capture real screenshots at 375x812, 768x1024 and 1280x800; check overflow, tap targets >=44px, focus, reduced motion, privacy and export. MoneyOS Beauty Gate: 6 dimensions scored 0–2; <9/12 requires redesign.
+Run existing 9 functional checks in docs/GPT-BRIEF.md. Capture actual screenshots at 1440, 1024, 768 and 390 widths; check overflow, tap targets, focus, reduced motion, privacy and export. No screenshot means visual gate is NOT VERIFIED.
