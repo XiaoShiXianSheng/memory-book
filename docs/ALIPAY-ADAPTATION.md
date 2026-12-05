@@ -1,23 +1,23 @@
-# 支付宝小程序适配方案（与 H5/PWA 共用产品设计）
+# 支付宝小程序适配方案（H5/PWA 共用产品设计）
 
 ## 目标
 - H5：浏览器直接使用，兼容桌面与移动端。
 - PWA：复用 H5，支持安装、离线壳与本地数据处理。
 - 支付宝小程序：独立原生页面层，不把 H5 简单塞进 web-view；共享领域模型、解析算法和设计 tokens，针对支付宝运行时重写文件、画布、导出、保存与分享能力。
 
-## 分层建议
-1. core：纯 JavaScript 领域逻辑。聊天解析、统计聚合、时间轴分组、纪念册数据结构、海报布局计算；不依赖 DOM / Canvas / File / Blob / navigator。
+## 分层
+1. core：纯 JS 领域逻辑（聊天解析、统计、时间轴、纪念册数据模型、海报布局），不依赖 DOM/File/Blob/navigator。
 2. adapters/web：现有 H5/PWA 文件读取、HEIC/MOV、Canvas、打印/PDF、分享与下载。
-3. adapters/alipay：支付宝原生文件选择、临时文件读写、图片处理、Canvas、保存相册/分享 API；每个 API 按目标基础库和真机验证。
+3. adapters/alipay：原生文件选择、临时文件读写、图片处理、Canvas、保存相册/分享；每个 API 按基础库和真机验证。
 4. ui/web：响应式 H5/PWA；ui/alipay：AXML/ACSS/JS 原生页面。
 
 ## P0 迁移顺序
-- [ ] 从 index.html / qmuse-react/src/appRuntime.js 抽取 parseChat、统计、时间轴等纯逻辑至 core 并建立 fixture 测试。
-- [ ] H5 / 支付宝双端复用同一套解析输入和输出模型。
-- [ ] 实现原生聊天文本录入、图片选择；先支持 JPEG/PNG，其他格式明确提示。
+- [ ] 从 index.html / qmuse-react/src/appRuntime.js 抽取 parseChat、统计、时间轴等纯逻辑至 core，并建立 fixture 测试。
+- [ ] H5 / 支付宝双端复用同一解析输入输出模型。
+- [ ] 原生聊天文本录入、照片选择；先支持 JPEG/PNG，其他格式明确提示。
 - [ ] 真机验证 HEIC/MOV；不稳定时提示降级，不静默丢素材。
 - [ ] 分离海报布局与绘制；适配支付宝 Canvas，验证 1080×1920 导出质量。
-- [ ] 迁移编辑、预览、保存、分享；PDF/打印改用小程序端支持的导出方式。
+- [ ] 迁移编辑、预览、保存、分享；PDF/打印改用小程序端支持的导出方案。
 - [ ] 验证 iOS/Android、权限拒绝、取消选择、超大文件、内存不足、返回重进。
 - [ ] 执行原 9 项验收与新增小程序等价验收。
 
@@ -27,7 +27,8 @@
 ## 当前状态
 - [x] H5 静态入口首轮视觉改版。
 - [x] QMuse React 参赛构建入口同步首轮视觉改版。
-- [x] PWA manifest / Service Worker 元数据更新。
+- [x] PWA manifest / Service Worker 元数据更新（静态入口与 React public）。
+- [x] 复用项目本地产品预览图，未增加外部请求。
 - [x] 跨端设计 brief。
 - [ ] 浏览器真实截图、多视口视觉验收及原 9 项回归。
 - [ ] core 抽离和支付宝原生 UI/API。
